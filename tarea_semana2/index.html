@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - H.R. Giger</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Estilos controlados para el Modo Oscuro sutil -->
+    <style>
+        /* Transición suave para que el cambio de color no sea brusco */
+        body {
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        /* Cambios cuando se activa el modo oscuro */
+        body.dark-mode {
+            background-color: #1a1a1a !important;
+            color: #e0e0e0 !important;
+        }
+        
+        /* El cuadro de texto se adapta suavemente en modo oscuro */
+        body.dark-mode .bg-light {
+            background-color: #2d2d2d !important;
+            color: #f0f0f0 !important;
+            border: 1px solid #3d3d3d;
+        }
+
+        body.dark-mode h1 {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Portafolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="biografia.html">Biografía</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galería y obras.html">Galería y Obras</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="presentador y contactos.html">Presentador y Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <header class="container text-center my-5 py-4 position-relative">
+        
+        <!-- 💡 MODO OSCURO DISCRETO: Ubicado arriba a la derecha de la cabecera, pequeño y elegante -->
+        <div class="text-end mb-3">
+            <button class="btn btn-outline-secondary btn-sm px-3 rounded-pill fw-bold" onclick="cambiarModo()" id="btnModo">
+                🌙 Modo Oscuro
+            </button>
+        </div>
+
+        <h1 class="display-4 fw-bold">Hans Ruedi Giger</h1>
+        
+        <p class="text-muted mt-4">
+            <img src="images/54746e3eb0be304c6dcbcdff34b9e6f2.webp" class="img-fluid rounded shadow-sm" style="max-width: 400px;" alt="Retrato de H.R. Giger">
+        </p>
+        
+        <!-- BOTÓN INTERACTIVO PARA OCULTAR / MOSTRAR -->
+        <div class="my-4">
+            <button class="btn btn-dark shadow-sm px-4 py-2 fw-bold text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#infoGiger" aria-expanded="true" aria-controls="infoGiger">
+                Información
+            </button>
+        </div>
+
+        <!-- CONTENEDOR COLAPSABLE -->
+        <div class="collapse show" id="infoGiger">
+            <div class="bg-light p-4 rounded my-4 shadow-sm col-md-8 mx-auto">
+                <p class="lead mb-0">Fue un artista, ilustrador y diseñador suizo reconocido mundialmente por crear un estilo visual único conocido como biomecánico, una fusión inquietante entre elementos orgánicos, humanos y mecánicos. Su obra se caracteriza por atmósferas oscuras, surrealistas y a menudo perturbadoras, explorando temas como la vida, la muerte, la tecnología y el subconsciente.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- JAVASCRIPT NATIVO (W3SCHOOLS) -->
+    <script>
+        function cambiarModo() {
+            var elemento = document.body;
+            elemento.classList.toggle("dark-mode");
+            
+            // Cambio dinámico del texto e icono del botón para que sea más interactivo
+            var boton = document.getElementById("btnModo");
+            if (elemento.classList.contains("dark-mode")) {
+                boton.innerHTML = "☀️ Modo Claro";
+                boton.className = "btn btn-outline-light btn-sm px-3 rounded-pill fw-bold";
+            } else {
+                boton.innerHTML = "🌙 Modo Oscuro";
+                boton.className = "btn btn-outline-secondary btn-sm px-3 rounded-pill fw-bold";
+            }
+        }
+    </script>
+
+    <!-- SCRIPT DE BOOTSTRAP -->
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

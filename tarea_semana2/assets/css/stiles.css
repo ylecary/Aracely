@@ -1,0 +1,23 @@
+.colorred {
+    color: rgb(0, 119, 255);
+}
+
+.bg-red {
+    background-color: rgb(7, 70, 245);
+}
+
+.bg-green {
+    background-color: rgb(47, 189, 255);
+}
+
+.bg-lgrey {
+    background-color: rgb(197, 220, 228);
+}
+
+.mar-izquier {
+
+}
+
+.mar-bajo {
+    margin-bottom: 50px;
+}
